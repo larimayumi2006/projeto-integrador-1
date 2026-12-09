@@ -10,7 +10,15 @@ Integração entre Python, PostgreSQL e Docker com dois serviços (`db` e `pytho
 - `consulta.py`: consulta todos os alunos e pesquisa um aluno pelo RA, imprimindo no terminal.
 
 ## Como executar
+primeiramente tem que estar no caminho da pasta onde está o projeto, depois escrever a seguinte sequencia no terminal:
 
-1. Subir o serviço de base de dados:
-   ```bash
-   docker compose up -d db
+* docker compose version
+* docker compose up -d db
+* docker compose run --rm python python cadastro.py
+* docker compose run --rm python python consulta.py
+
+para remover os containers
+* docker compose down
+
+para apagar também os dados do banco
+* docker compose down -v
