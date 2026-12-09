@@ -1,29 +1,24 @@
-import mysql.connector
-from mysql.connector import Error
+import os
+import psycopg2 #pip install psycopg2-binary
+from psycopg2 import Error
+
 
 def conexaoBanco():
     """
-    Estabelece uma conexão com o banco de dados MySQL.
+    Estabelece uma conexão com o banco de dados PostgreSQL.
     Retorna a conexão se bem-sucedida, caso contrário, retorna None.
     """
     try:
-        #tenta conectar o BD MSQL
-        conexao = mysql.connector.connect(
-            host= "127.0.0.1",
-            user= "Larissa",
-            password= "Larissa.2006",
-            database="escola"              
+        conexao = psycopg2.connect(
+            host=os.getenv("DB_HOST", "db"),
+            port=os.getenv("DB_PORT", "5432"),
+            user=os.getenv("DB_USER", "postgres"),
+            password=os.getenv("DB_PASSWORD", "postgres"),
+            dbname=os.getenv("DB_NAME", "escola"),
         )
-         # Retorna a conexão quando ela estiver ativa.
-        if conexao.is_connected():
-            print("Conexão com o MySQL estabelecida.")
-            return conexao
-
-        # Informa que não foi possível estabelecer a conexão.
-        conexao.close()
-        return None
+        print("Conexão com o PostgreSQL estabelecida.")
+        return conexao
 
     except Error as erro:
-        # Exibe o erro sem revelar a senha.
-        print(f"Erro ao conectar ao MySQL: {erro}")
+        print(f"Erro ao conectar ao PostgreSQL: {erro}")
         return None
